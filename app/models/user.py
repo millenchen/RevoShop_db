@@ -10,5 +10,6 @@ class User(db.Model):
     email         = db.Column(db.String(225), nullable=False, unique=True)
     password_hash = db.Column(db.String(255), nullable=False)
     created_at    = db.Column(db.DateTime, default=datetime.utcnow)
+    role          = db.Column(db.String(50), nullable=False, default="customer")
 
     orders = db.relationship("Order", backref="user")
