@@ -32,14 +32,26 @@ INSERT INTO orders (user_id, status, total_price) VALUES
 	((SELECT id FROM users WHERE name = 'Eka Nugraha'),  'delivered', 1064000);
 
 INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
-	((SELECT id FROM orders WHERE status = 'delivered' LIMIT 1),
+	-- Andi: Wireless Earbuds Pro + Slim Chino Pants = 499000 + 500000 = 999000
+	((SELECT id FROM orders WHERE user_id = (SELECT id FROM users WHERE name = 'Andi Pratama')),
 	 (SELECT id FROM products WHERE name = 'Wireless Earbuds Pro'), 1, 499000),
+	((SELECT id FROM orders WHERE user_id = (SELECT id FROM users WHERE name = 'Andi Pratama')),
+	 (SELECT id FROM products WHERE name = 'Slim Chino Pants'), 2, 250000),
 
-	((SELECT id FROM orders WHERE status = 'shipped'),
+	-- Budi: Mechanical Keyboard TKL = 850000
+	((SELECT id FROM orders WHERE user_id = (SELECT id FROM users WHERE name = 'Budi Santoso')),
 	 (SELECT id FROM products WHERE name = 'Mechanical Keyboard TKL'), 1, 850000),
 
-	((SELECT id FROM orders WHERE status = 'paid'),
+	-- Citra: Leather Sneakers = 599000
+	((SELECT id FROM orders WHERE user_id = (SELECT id FROM users WHERE name = 'Citra Dewi')),
 	 (SELECT id FROM products WHERE name = 'Leather Sneakers'), 1, 599000),
 
-	((SELECT id FROM orders WHERE status = 'pending'),
-	 (SELECT id FROM products WHERE name = 'Cotton Oversized Tee'), 1, 149000);
+	-- Dian: Cotton Oversized Tee = 149000
+	((SELECT id FROM orders WHERE user_id = (SELECT id FROM users WHERE name = 'Dian Rahayu')),
+	 (SELECT id FROM products WHERE name = 'Cotton Oversized Tee'), 1, 149000),
+
+	-- Eka: Clean Code Book + The Pragmatic Programmer = 320000 + 744000 = 1064000
+	((SELECT id FROM orders WHERE user_id = (SELECT id FROM users WHERE name = 'Eka Nugraha')),
+	 (SELECT id FROM products WHERE name = 'Clean Code Book'), 1, 320000),
+	((SELECT id FROM orders WHERE user_id = (SELECT id FROM users WHERE name = 'Eka Nugraha')),
+	 (SELECT id FROM products WHERE name = 'The Pragmatic Programmer'), 2, 372000);
