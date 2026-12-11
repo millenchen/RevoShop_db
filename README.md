@@ -1,31 +1,84 @@
-# RevoShop Database
+# RevoShop Backend
 
-PostgreSQL schema dan sample data untuk RevoShop — RevoU Backend Development Checkpoint 1.
+RevoShop e-commerce backend: PostgreSQL schema (Checkpoint 1) + Flask REST API with SQLAlchemy (Checkpoint 2).
 
 ## Struktur Tabel
 
 | Tabel | Deskripsi |
 |---|---|
-| `users` | Data akun pengguna |
-| `categories` | Kategori produk |
-| `products` | Produk toko, terhubung ke kategori |
-| `orders` | Order yang dibuat pengguna |
-| `order_items` | Tabel penghubung orders dan products |
+| users | Data akun pengguna |
+| categories | Kategori produk |
+| products | Produk toko, terhubung ke kategori |
+| orders | Order yang dibuat pengguna |
+| order_items | Association table orders dan products (many-to-many) |
+
+## Struktur Project
+
+```
+revoshop-db/
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── models/
+│   │   ├── user.py
+│   │   ├── category.py
+│   │   ├── product.py
+│   │   ├── order.py
+│   │   └── order_items.py
+│   └── routes/
+│       ├── products.py
+│       └── auth.py
+├── migrations/
+├── schema.sql
+├── seed.sql
+├── queries.sql
+├── run.py
+└── requirements.txt
+```
 
 ## Setup Lokal
 
-### 1. Buat database di pgAdmin
-- Buka pgAdmin → klik kanan Databases → Create → Database
-- Nama database: `revoshop_db`
+### 1. Clone repo dan install dependencies
 
-### 2. Jalankan schema
-	psql -U postgres -d revoshop_db -f schema.sql
+```bash
+git clone https://github.com/millenchen/RevoShop_db.git
+cd RevoShop_db
+pip install -r requirements.txt
+```
 
-### 3. Masukkan sample data
-	psql -U postgres -d revoshop_db -f seed.sql
+### 2. Buat file .env
 
-### 4. Jalankan queries
-	psql -U postgres -d revoshop_db -f queries.sql
+```
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost/revoshop_db
+```
+
+### 3. Buat database di pgAdmin
+
+Buka pgAdmin → klik kanan Databases → Create → Database → nama: `revoshop_db`
+
+### 4. Jalankan migration
+
+```bash
+export FLASK_APP=run.py
+python3 -m flask db upgrade
+```
+
+### 5. Jalankan Flask app
+
+```bash
+python3 -m flask run
+```
+
+App berjalan di `http://127.0.0.1:5000`
+
+## API Endpoints
+
+| Method | Endpoint | Deskripsi |
+|---|---|---|
+| GET | /products | Ambil semua produk (hardcoded) |
+| GET | /products/\<id\> | Ambil produk by ID |
+| POST | /register | Daftarkan user baru |
+| GET | /users/\<id\> | Ambil user by ID |
 
 ## ERD
 
