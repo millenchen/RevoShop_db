@@ -20,12 +20,14 @@ revoshop-db/
 │   ├── __init__.py
 │   ├── config.py
 │   ├── models/
+│   │   ├── __init__.py
 │   │   ├── user.py
 │   │   ├── category.py
 │   │   ├── product.py
 │   │   ├── order.py
 │   │   └── order_items.py
 │   └── routes/
+│       ├── __init__.py
 │       ├── products.py
 │       └── auth.py
 ├── migrations/
