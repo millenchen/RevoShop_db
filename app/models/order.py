@@ -12,3 +12,15 @@ class Order(db.Model):
     created_at  = db.Column(db.DateTime)
 
     products = db.relationship("Product", secondary=order_items, backref="orders")
+
+    def to_dict(self, include_products=False):
+        data = {
+            "id":          str(self.id),
+            "user_id":     str(self.user_id),
+            "status":      self.status,
+            "total_price": float(self.total_price),
+            "created_at":  self.created_at.isoformat() if self.created_at else None
+        }
+        if include_products:
+            data["products"] = [p.to_dict() for p in self.products]
+        return data

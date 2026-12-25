@@ -9,3 +9,13 @@ class Category(db.Model):
     description = db.Column(db.Text)
 
     products = db.relationship("Product", backref="category")
+
+    def to_dict(self, include_products=False):
+        data = {
+            "id":          str(self.id),
+            "name":        self.name,
+            "description": self.description
+        }
+        if include_products:
+            data["products"] = [p.to_dict() for p in self.products]
+        return data

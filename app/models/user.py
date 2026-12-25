@@ -13,3 +13,12 @@ class User(db.Model):
     role          = db.Column(db.String(50), nullable=False, server_default="customer")
 
     orders = db.relationship("Order", backref="user")
+
+    def to_dict(self):
+        return {
+            "id":         str(self.id),
+            "username":   self.username,
+            "email":      self.email,
+            "role":       self.role,
+            "created_at": self.created_at.isoformat() if self.created_at else None
+        }

@@ -9,3 +9,12 @@ class Product(db.Model):
     name        = db.Column(db.String(100), nullable=False)
     price       = db.Column(db.Numeric, nullable=False)
     stock       = db.Column(db.Integer)
+
+    def to_dict(self):
+        return {
+            "id":          str(self.id),
+            "category_id": str(self.category_id),
+            "name":        self.name,
+            "price":       float(self.price),
+            "stock":       self.stock
+        }
